@@ -40,6 +40,8 @@ jobs:
         run: npm run prepare:config
 
       - name: Build unsigned macOS ZIP
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npm run dist:mac
 
       - name: Upload artifact

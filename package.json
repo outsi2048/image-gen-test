@@ -10,8 +10,8 @@
     "generate": "node generate-image.js",
     "prepare:config": "node scripts/prepare-runtime-config.js",
     "start": "npm run prepare:config && node scripts/start-electron.js",
-    "dist:mac": "electron-builder --mac zip",
-    "dist:mac:local": "npm run prepare:config && electron-builder --mac zip"
+    "dist:mac": "electron-builder --mac zip --publish never",
+    "dist:mac:local": "npm run prepare:config && electron-builder --mac zip --publish never"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
@@ -35,7 +35,9 @@
         "zip"
       ],
       "category": "public.app-category.graphics-design",
-      "identity": null
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
     },
     "directories": {
       "output": "dist"
