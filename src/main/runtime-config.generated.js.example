@@ -1,0 +1,10 @@
+// 复制本文件为 runtime-config.generated.js，或运行 npm run prepare:config 自动生成。
+export const runtimeConfig = {
+  baseURL: "https://your-relay.example.com/v1",
+  apiKey: "sk-your-key",
+  model: "gpt-image-2",
+  size: "1024x1024",
+  count: 1,
+  prompt: "",
+};
+

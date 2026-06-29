@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gen Test</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workbench">
+        <div class="header">
+          <div>
+            <p class="eyebrow">Image Gen Test</p>
+            <h1>图像生成器</h1>
+          </div>
+          <button id="openOutputBtn" class="icon-button" title="打开输出目录" type="button">↗</button>
+        </div>
+
+        <label class="field">
+          <span>提示词</span>
+          <textarea id="promptInput" rows="8" placeholder="输入你想生成的画面，例如：一张干净的蓝色方形图标，白色背景，没有文字"></textarea>
+        </label>
+
+        <div class="controls">
+          <label class="field compact">
+            <span>尺寸</span>
+            <select id="sizeSelect">
+              <option value="1024x1024">1024x1024</option>
+              <option value="1024x1536">1024x1536</option>
+              <option value="1536x1024">1536x1024</option>
+            </select>
+          </label>
+
+          <label class="field compact">
+            <span>数量</span>
+            <input id="countInput" type="number" min="1" max="2" step="1" value="1" />
+          </label>
+
+          <button id="generateBtn" class="primary" type="button">生成图片</button>
+        </div>
+
+        <p id="statusText" class="status">准备就绪</p>
+      </section>
+
+      <aside class="results">
+        <div class="results-header">
+          <h2>输出文件</h2>
+          <span id="fileCount">0</span>
+        </div>
+        <ul id="fileList" class="file-list"></ul>
+      </aside>
+    </main>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
+
