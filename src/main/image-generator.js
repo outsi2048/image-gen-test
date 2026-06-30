@@ -11,8 +11,17 @@ export const fallbackPrompt = [
 
 export class ImageGenerator {
   constructor(config) {
-    this.config = config;
+    this.config = this.normalizeConfig(config);
     this.outputDir = path.join(os.homedir(), "Pictures", "ImageGenTest");
+  }
+
+  // 大多数 OpenAI 兼容服务的 SDK baseURL 需要指向 /v1。
+  normalizeConfig(config) {
+    const baseURL = String(config.baseURL || "").replace(/\/+$/, "");
+    return {
+      ...config,
+      baseURL: baseURL.endsWith("/v1") ? baseURL : `${baseURL}/v1`,
+    };
   }
 
   normalizeCount(count) {
@@ -31,6 +40,8 @@ export class ImageGenerator {
     return new OpenAI({
       apiKey: this.config.apiKey,
       baseURL: this.config.baseURL,
+      timeout: 90000,
+      maxRetries: 0,
     });
   }
 
@@ -51,13 +62,7 @@ export class ImageGenerator {
     const count = this.normalizeCount(Number.parseInt(options.count || this.config.count, 10));
     const client = this.createClient();
 
-    const result = await client.images.generate({
-      model: this.config.model,
-      prompt,
-      size,
-      n: count,
-      response_format: "b64_json",
-    });
+    const result = await this.requestImage(client, { prompt, size, count });
 
     if (!Array.isArray(result.data) || result.data.length === 0) {
       throw new Error("接口没有返回图片数据。");
@@ -71,5 +76,22 @@ export class ImageGenerator {
 
     return { files, outputDir: this.outputDir };
   }
-}
 
+  async requestImage(client, { prompt, size, count }) {
+    try {
+      return await client.images.generate({
+        model: this.config.model,
+        prompt,
+        size,
+        n: count,
+        response_format: "b64_json",
+      });
+    } catch (error) {
+      if (error.name === "APIConnectionTimeoutError" || error.code === "ETIMEDOUT") {
+        throw new Error("请求超时：请检查接口地址、模型名，或稍后重试。");
+      }
+
+      throw error;
+    }
+  }
+}

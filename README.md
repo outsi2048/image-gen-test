@@ -41,6 +41,8 @@ npm start
 
 生成结果会保存到用户图片目录下的 `ImageGenTest` 文件夹。
 
+如果只填写根地址，例如 `https://api.gpteamservices.com`，应用会自动补成 `/v1`。更推荐直接填写完整的 `https://api.gpteamservices.com/v1`。
+
 ## macOS ZIP 安装包
 
 Windows 不能直接构建 macOS app。请使用 GitHub Actions 或真实 Mac 机器构建：
@@ -66,4 +68,3 @@ npm run dist:mac
 ```
 
 `prepare:config` 会从 `.env` 或 CI 环境变量生成内置运行配置。生成文件不会提交到 Git，但会被打进最终软件包。
-
