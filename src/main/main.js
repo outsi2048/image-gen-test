@@ -21,7 +21,7 @@ function createMainWindow() {
     title: "Image Gen Test",
     backgroundColor: "#f6f2ea",
     webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
+      preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
       nodeIntegration: false,
     },
